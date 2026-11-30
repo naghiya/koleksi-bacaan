@@ -5,6 +5,10 @@
         android:icon="@drawable/ic_book"
         android:title="@string/nav_koleksi" />
     <item
+        android:id="@+id/nav_statistik"
+        android:icon="@drawable/ic_stats"
+        android:title="@string/nav_statistik" />
+    <item
         android:id="@+id/nav_akun"
         android:icon="@drawable/ic_person"
         android:title="@string/nav_akun" />

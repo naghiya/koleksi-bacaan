@@ -128,4 +128,9 @@
     <string name="hint_nim">NIM</string>
     <string name="hint_prodi">Program studi</string>
     <string name="data_diperbarui">Data berhasil disimpan</string>
+    <string name="nav_statistik">Statistik</string>
+    <string name="title_statistik">Statistik Bacaan</string>
+    <string name="subtitle_statistik">Ringkasan koleksi bukumu</string>
+    <string name="stat_ingin">Ingin Dibaca</string>
+    <string name="stat_sedang_dibaca">Sedang Dibaca</string>
 </resources>

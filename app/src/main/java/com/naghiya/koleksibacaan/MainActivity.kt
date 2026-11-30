@@ -7,25 +7,25 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Base64
 import android.view.View
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.userProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.naghiya.koleksibacaan.databinding.ActivityMainBinding
 import java.io.ByteArrayOutputStream
-import androidx.appcompat.app.AlertDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
-import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.auth.userProfileChangeRequest
-import android.widget.EditText
 
 class MainActivity : AppCompatActivity() {
 
@@ -45,6 +45,8 @@ class MainActivity : AppCompatActivity() {
 
     private val prefs by lazy { getSharedPreferences("profil", MODE_PRIVATE) }
     private fun kunciFoto() = "foto_" + (auth.currentUser?.uid ?: "")
+    private fun kunciNim() = "nim_" + (auth.currentUser?.uid ?: "")
+    private fun kunciProdi() = "prodi_" + (auth.currentUser?.uid ?: "")
 
     private val pilihFoto =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -72,21 +74,18 @@ class MainActivity : AppCompatActivity() {
 
         muatFotoProfil()
         muatDataMahasiswa()
-        binding.btnUbahData.setOnClickListener { tampilkanDialogUbahData() }
-        binding.cardProfil.setOnClickListener {
-            pilihFoto.launch(
-                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-            )
-        }
 
-        binding.btnUbahNama.setOnClickListener { tampilkanDialogUbahNama() }
         val bukaGaleri = {
             pilihFoto.launch(
                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
             )
         }
+        binding.cardProfil.setOnClickListener { bukaGaleri() }
         binding.cardAkunFoto.setOnClickListener { bukaGaleri() }
         binding.btnUbahFoto.setOnClickListener { bukaGaleri() }
+
+        binding.btnUbahNama.setOnClickListener { tampilkanDialogUbahNama() }
+        binding.btnUbahData.setOnClickListener { tampilkanDialogUbahData() }
 
         binding.fabTambah.setOnClickListener {
             startActivity(Intent(this, BookFormActivity::class.java))
@@ -97,17 +96,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_koleksi -> {
-                    tampilkanHalaman(akun = false)
-                    true
-                }
-                R.id.nav_akun -> {
-                    tampilkanHalaman(akun = true)
-                    true
-                }
-                else -> false
-            }
+            tampilkanHalaman(item.itemId)
+            true
         }
 
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
@@ -145,9 +135,13 @@ class MainActivity : AppCompatActivity() {
         listener = null
     }
 
-    private fun tampilkanHalaman(akun: Boolean) {
-        binding.layoutDaftar.visibility = if (akun) View.GONE else View.VISIBLE
-        binding.layoutAkun.visibility = if (akun) View.VISIBLE else View.GONE
+    private fun tampilkanHalaman(idMenu: Int) {
+        binding.layoutDaftar.visibility =
+            if (idMenu == R.id.nav_koleksi) View.VISIBLE else View.GONE
+        binding.layoutStatistik.visibility =
+            if (idMenu == R.id.nav_statistik) View.VISIBLE else View.GONE
+        binding.layoutAkun.visibility =
+            if (idMenu == R.id.nav_akun) View.VISIBLE else View.GONE
     }
 
     // ---------- Foto profil (disimpan lokal di HP) ----------
@@ -223,9 +217,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun perbaruiStatistik() {
+        val ingin = getString(R.string.status_ingin_dibaca)
         val sedang = getString(R.string.status_sedang_dibaca)
         val selesai = getString(R.string.status_selesai)
         binding.tvStatTotal.text = semuaBuku.size.toString()
+        binding.tvStatIngin.text = semuaBuku.count { it.status == ingin }.toString()
         binding.tvStatSedang.text = semuaBuku.count { it.status == sedang }.toString()
         binding.tvStatSelesai.text = semuaBuku.count { it.status == selesai }.toString()
     }
@@ -298,15 +294,15 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.nama_gagal, Toast.LENGTH_LONG).show()
             }
     }
-    // ---------- Data mahasiswa (disimpan lokal per akun) ----------
 
-    private fun kunciNim() = "nim_" + (auth.currentUser?.uid ?: "")
-    private fun kunciProdi() = "prodi_" + (auth.currentUser?.uid ?: "")
+    // ---------- Data mahasiswa (disimpan lokal per akun) ----------
 
     private fun muatDataMahasiswa() {
         val kosong = getString(R.string.nim_kosong)
-        binding.tvNim.text = prefs.getString(kunciNim(), null)?.takeIf { it.isNotBlank() } ?: kosong
-        binding.tvProdi.text = prefs.getString(kunciProdi(), null)?.takeIf { it.isNotBlank() } ?: kosong
+        binding.tvNim.text =
+            prefs.getString(kunciNim(), null)?.takeIf { it.isNotBlank() } ?: kosong
+        binding.tvProdi.text =
+            prefs.getString(kunciProdi(), null)?.takeIf { it.isNotBlank() } ?: kosong
     }
 
     private fun tampilkanDialogUbahData() {
@@ -330,6 +326,7 @@ class MainActivity : AppCompatActivity() {
             }
             .show()
     }
+
     private fun keLogin() {
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
