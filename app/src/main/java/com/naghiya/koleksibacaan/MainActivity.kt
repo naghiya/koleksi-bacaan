@@ -220,10 +220,50 @@ class MainActivity : AppCompatActivity() {
         val ingin = getString(R.string.status_ingin_dibaca)
         val sedang = getString(R.string.status_sedang_dibaca)
         val selesai = getString(R.string.status_selesai)
-        binding.tvStatTotal.text = semuaBuku.size.toString()
-        binding.tvStatIngin.text = semuaBuku.count { it.status == ingin }.toString()
-        binding.tvStatSedang.text = semuaBuku.count { it.status == sedang }.toString()
-        binding.tvStatSelesai.text = semuaBuku.count { it.status == selesai }.toString()
+
+        val total = semuaBuku.size
+        val nIngin = semuaBuku.count { it.status == ingin }
+        val nSedang = semuaBuku.count { it.status == sedang }
+        val nSelesai = semuaBuku.count { it.status == selesai }
+
+        // Empat kartu angka
+        binding.tvStatTotal.text = total.toString()
+        binding.tvStatIngin.text = nIngin.toString()
+        binding.tvStatSedang.text = nSedang.toString()
+        binding.tvStatSelesai.text = nSelesai.toString()
+
+        // Progres keseluruhan (halaman terbaca dari semua halaman)
+        val totalHalaman = semuaBuku.sumOf { it.jumlahHalaman }
+        val terbaca = semuaBuku.sumOf { it.halamanTerbaca }
+        val persen = if (totalHalaman > 0) terbaca * 100 / totalHalaman else 0
+        binding.tvPersen.text = getString(R.string.persen_format, persen)
+        binding.tvHalamanTotal.text =
+            getString(R.string.total_halaman_format, terbaca, totalHalaman)
+        binding.progressTotal.setProgressCompat(persen, true)
+
+        // Distribusi status
+        fun persenDari(n: Int) = if (total > 0) n * 100 / total else 0
+        binding.tvDistIngin.text =
+            getString(R.string.distribusi_format, nIngin, persenDari(nIngin))
+        binding.tvDistSedang.text =
+            getString(R.string.distribusi_format, nSedang, persenDari(nSedang))
+        binding.tvDistSelesai.text =
+            getString(R.string.distribusi_format, nSelesai, persenDari(nSelesai))
+        binding.barIngin.setProgressCompat(persenDari(nIngin), true)
+        binding.barSedang.setProgressCompat(persenDari(nSedang), true)
+        binding.barSelesai.setProgressCompat(persenDari(nSelesai), true)
+
+        // Rata-rata rating dan buku terfavorit
+        val dinilai = semuaBuku.filter { it.rating > 0f }
+        binding.tvRataRating.text = if (dinilai.isEmpty()) {
+            getString(R.string.belum_ada)
+        } else {
+            getString(R.string.rating_format, dinilai.map { it.rating }.average().toFloat())
+        }
+        val favorit = semuaBuku.maxByOrNull { it.rating }
+        binding.tvFavorit.text =
+            if (favorit == null || favorit.rating <= 0f) getString(R.string.belum_ada)
+            else favorit.judul
     }
 
     private fun terapkanFilter() {

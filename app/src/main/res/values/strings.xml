@@ -133,4 +133,12 @@
     <string name="subtitle_statistik">Ringkasan koleksi bukumu</string>
     <string name="stat_ingin">Ingin Dibaca</string>
     <string name="stat_sedang_dibaca">Sedang Dibaca</string>
+    <string name="section_progres_total">Progres Keseluruhan</string>
+    <string name="section_distribusi">Distribusi Status</string>
+    <string name="label_rata_rating">Rata-rata Rating</string>
+    <string name="label_favorit">Buku Terfavorit</string>
+    <string name="persen_format">%1$d%%</string>
+    <string name="total_halaman_format">%1$d dari %2$d halaman terbaca</string>
+    <string name="distribusi_format">%1$d buku · %2$d%%</string>
+    <string name="belum_ada">Belum ada</string>
 </resources>
