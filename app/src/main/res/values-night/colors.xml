@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kb_primary">#F2A6BE</color>
+    <color name="kb_on_primary">#3B0A1B</color>
+    <color name="kb_primary_container">#E8A0B4</color>
+    <color name="kb_on_primary_container">#3B0A1B</color>
+    <color name="kb_background">#1C1013</color>
+    <color name="kb_surface">#251519</color>
+    <color name="kb_on_surface">#F3DDE3</color>
+    <color name="kb_outline">#6B3D4A</color>
+    <color name="kb_card">#33202A</color>
+    <color name="kb_accent">#E58BAA</color>
+    <color name="kb_nav">#3A1F29</color>
+</resources>

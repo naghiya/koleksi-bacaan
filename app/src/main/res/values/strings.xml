@@ -160,4 +160,6 @@
     <string name="btn_urungkan">Urungkan</string>
     <string name="hapus_gagal">Gagal menghapus buku</string>
     <string name="urungkan_gagal">Gagal mengembalikan buku</string>
+    <string name="section_tampilan">Tampilan</string>
+    <string name="label_mode_gelap">Mode gelap</string>
 </resources>

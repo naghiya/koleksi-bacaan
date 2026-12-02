@@ -1,6 +1,7 @@
 package com.naghiya.koleksibacaan
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -16,6 +17,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -64,6 +66,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
+        if (prefs.contains("mode_gelap")) {
+            AppCompatDelegate.setDefaultNightMode(
+                if (prefs.getBoolean("mode_gelap", false)) AppCompatDelegate.MODE_NIGHT_YES
+                else AppCompatDelegate.MODE_NIGHT_NO
+            )
+        }
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -100,6 +108,16 @@ class MainActivity : AppCompatActivity() {
         binding.btnUrut.setOnClickListener { tampilkanDialogUrut() }
         binding.btnAturTarget.setOnClickListener { tampilkanDialogTarget() }
 
+        val sedangGelap = (resources.configuration.uiMode and
+                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        binding.switchGelap.isChecked = sedangGelap
+        binding.switchGelap.setOnCheckedChangeListener { _, aktif ->
+            prefs.edit().putBoolean("mode_gelap", aktif).apply()
+            AppCompatDelegate.setDefaultNightMode(
+                if (aktif) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+            )
+        }
+
         binding.fabTambah.setOnClickListener {
             startActivity(Intent(this, BookFormActivity::class.java))
         }
@@ -135,6 +153,11 @@ class MainActivity : AppCompatActivity() {
             }
             terapkanFilter()
         }
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        tampilkanHalaman(binding.bottomNav.selectedItemId)
     }
 
     override fun onStart() {
