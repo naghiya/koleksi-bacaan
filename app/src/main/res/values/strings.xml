@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">KoleksiBacaan</string>
+    <string name="app_name">Koleksi Bacaan</string>
     <string name="register_title">Buat Akun</string>
     <string name="register_subtitle">Daftar untuk mulai mengelola koleksi bacaanmu</string>
     <string name="hint_nama">Nama lengkap</string>
