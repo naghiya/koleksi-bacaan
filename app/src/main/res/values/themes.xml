@@ -18,4 +18,9 @@
     </style>
 
     <style name="Theme.KoleksiBacaan" parent="Base.Theme.KoleksiBacaan" />
+    <style name="Theme.KoleksiBacaan.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/kb_primary</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.KoleksiBacaan</item>
+    </style>
 </resources>

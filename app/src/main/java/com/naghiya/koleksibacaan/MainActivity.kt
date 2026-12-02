@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.util.Base64
 import android.animation.ValueAnimator
 import android.view.View
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
@@ -55,6 +56,7 @@ class MainActivity : AppCompatActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
