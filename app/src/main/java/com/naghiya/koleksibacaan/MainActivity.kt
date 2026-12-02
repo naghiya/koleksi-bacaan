@@ -18,7 +18,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.FirebaseAuth
@@ -78,6 +81,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvBuku.layoutManager = LinearLayoutManager(this)
         binding.rvBuku.adapter = adapter
+        pasangSwipeHapus()
 
         muatFotoProfil()
         muatDataMahasiswa()
@@ -481,6 +485,48 @@ class MainActivity : AppCompatActivity() {
             intent.putExtra(BookDetailActivity.EXTRA_BOOK_ID, buku.id)
             startActivity(intent)
         }
+    }
+    private fun pasangSwipeHapus() {
+        val callback = object : ItemTouchHelper.SimpleCallback(
+            0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean = false
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+                val posisi = viewHolder.bindingAdapterPosition
+                val buku = adapter.currentList.getOrNull(posisi)
+                if (buku == null) {
+                    adapter.notifyDataSetChanged()
+                    return
+                }
+                hapusBuku(buku)
+            }
+        }
+        ItemTouchHelper(callback).attachToRecyclerView(binding.rvBuku)
+    }
+
+    private fun hapusBuku(buku: Buku) {
+        db.collection("books").document(buku.id).delete()
+            .addOnSuccessListener {
+                Snackbar.make(binding.layoutDaftar, R.string.buku_dihapus, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.btn_urungkan) { kembalikanBuku(buku) }
+                    .show()
+            }
+            .addOnFailureListener {
+                adapter.notifyDataSetChanged()
+                Toast.makeText(this, R.string.hapus_gagal, Toast.LENGTH_LONG).show()
+            }
+    }
+
+    private fun kembalikanBuku(buku: Buku) {
+        db.collection("books").document(buku.id).set(buku)
+            .addOnFailureListener {
+                Toast.makeText(this, R.string.urungkan_gagal, Toast.LENGTH_LONG).show()
+            }
     }
     private fun keLogin() {
         val intent = Intent(this, LoginActivity::class.java)

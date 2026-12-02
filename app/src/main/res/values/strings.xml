@@ -157,4 +157,7 @@
     <string name="section_lanjut">Lanjut membaca</string>
     <string name="lanjut_format">Halaman %1$d dari %2$d · %3$d%%</string>
     <string name="section_donat">Komposisi Koleksi</string>
+    <string name="btn_urungkan">Urungkan</string>
+    <string name="hapus_gagal">Gagal menghapus buku</string>
+    <string name="urungkan_gagal">Gagal mengembalikan buku</string>
 </resources>
