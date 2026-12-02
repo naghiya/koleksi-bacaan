@@ -52,6 +52,8 @@ class MainActivity : AppCompatActivity() {
     private fun kunciNim() = "nim_" + (auth.currentUser?.uid ?: "")
     private fun kunciProdi() = "prodi_" + (auth.currentUser?.uid ?: "")
 
+    private fun kunciTarget() = "target_" + (auth.currentUser?.uid ?: "")
+
     private val pilihFoto =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) simpanFotoProfil(uri)
@@ -92,6 +94,7 @@ class MainActivity : AppCompatActivity() {
         binding.btnUbahNama.setOnClickListener { tampilkanDialogUbahNama() }
         binding.btnUbahData.setOnClickListener { tampilkanDialogUbahData() }
         binding.btnUrut.setOnClickListener { tampilkanDialogUrut() }
+        binding.btnAturTarget.setOnClickListener { tampilkanDialogTarget() }
 
         binding.fabTambah.setOnClickListener {
             startActivity(Intent(this, BookFormActivity::class.java))
@@ -277,6 +280,8 @@ class MainActivity : AppCompatActivity() {
         binding.tvFavorit.text =
             if (favorit == null || favorit.rating <= 0f) getString(R.string.belum_ada)
             else favorit.judul
+
+        perbaruiTarget(nSelesai)
     }
 
     private fun terapkanFilter() {
@@ -400,6 +405,54 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.btn_batal, null)
             .show()
+    }
+    private fun perbaruiTarget(selesai: Int) {
+        val target = prefs.getInt(kunciTarget(), 0)
+        if (target <= 0) {
+            binding.tvTarget.text = getString(R.string.target_belum)
+            binding.progressTarget.setProgressCompat(0, true)
+        } else {
+            binding.tvTarget.text = getString(R.string.target_format, selesai, target)
+            binding.progressTarget.setProgressCompat(minOf(selesai * 100 / target, 100), true)
+        }
+    }
+
+    private fun tampilkanDialogTarget() {
+        val et = EditText(this)
+        et.inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        et.hint = getString(R.string.hint_target)
+        val sekarang = prefs.getInt(kunciTarget(), 0)
+        if (sekarang > 0) et.setText(sekarang.toString())
+
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        val wadah = android.widget.FrameLayout(this)
+        wadah.setPadding(pad, pad / 2, pad, 0)
+        wadah.addView(et)
+
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dialog_target_judul)
+            .setView(wadah)
+            .setNegativeButton(R.string.btn_batal, null)
+            .setPositiveButton(R.string.btn_simpan, null)
+            .create()
+
+        // Tombol Simpan diatur manual supaya dialog tidak menutup kalau angka salah
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val angka = et.text.toString().trim().toIntOrNull()
+                if (angka == null || angka !in 1..999) {
+                    et.error = getString(R.string.error_target)
+                } else {
+                    prefs.edit().putInt(kunciTarget(), angka).apply()
+                    dialog.dismiss()
+                    perbaruiTarget(
+                        semuaBuku.count { it.status == getString(R.string.status_selesai) }
+                    )
+                    Toast.makeText(this, R.string.target_tersimpan, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+        dialog.show()
     }
     private fun keLogin() {
         val intent = Intent(this, LoginActivity::class.java)

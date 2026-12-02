@@ -146,4 +146,12 @@
     <string name="urut_judul">Judul (A-Z)</string>
     <string name="urut_rating">Rating tertinggi</string>
     <string name="urut_halaman">Halaman terbanyak</string>
+    <string name="section_target">Target Baca</string>
+    <string name="btn_atur_target">Atur</string>
+    <string name="dialog_target_judul">Atur target baca</string>
+    <string name="hint_target">Jumlah buku yang ingin diselesaikan</string>
+    <string name="target_format">%1$d dari %2$d buku selesai</string>
+    <string name="target_belum">Belum ada target. Ketuk Atur untuk membuat.</string>
+    <string name="target_tersimpan">Target disimpan</string>
+    <string name="error_target">Isi angka 1 sampai 999</string>
 </resources>
