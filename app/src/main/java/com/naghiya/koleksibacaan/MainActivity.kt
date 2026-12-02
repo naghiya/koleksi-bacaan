@@ -283,6 +283,9 @@ class MainActivity : AppCompatActivity() {
 
         perbaruiTarget(nSelesai)
         perbaruiLanjut()
+
+        binding.donutView.setData(nIngin, nSedang, nSelesai)
+        binding.tvDonatTotal.text = total.toString()
     }
 
     private fun terapkanFilter() {

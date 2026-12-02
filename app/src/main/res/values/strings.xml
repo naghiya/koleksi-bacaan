@@ -156,4 +156,5 @@
     <string name="error_target">Isi angka 1 sampai 999</string>
     <string name="section_lanjut">Lanjut membaca</string>
     <string name="lanjut_format">Halaman %1$d dari %2$d · %3$d%%</string>
+    <string name="section_donat">Komposisi Koleksi</string>
 </resources>
