@@ -154,4 +154,6 @@
     <string name="target_belum">Belum ada target. Ketuk Atur untuk membuat.</string>
     <string name="target_tersimpan">Target disimpan</string>
     <string name="error_target">Isi angka 1 sampai 999</string>
+    <string name="section_lanjut">Lanjut membaca</string>
+    <string name="lanjut_format">Halaman %1$d dari %2$d · %3$d%%</string>
 </resources>

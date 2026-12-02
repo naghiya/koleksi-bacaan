@@ -282,6 +282,7 @@ class MainActivity : AppCompatActivity() {
             else favorit.judul
 
         perbaruiTarget(nSelesai)
+        perbaruiLanjut()
     }
 
     private fun terapkanFilter() {
@@ -453,6 +454,30 @@ class MainActivity : AppCompatActivity() {
             }
         }
         dialog.show()
+    }
+    private fun perbaruiLanjut() {
+        val sedang = getString(R.string.status_sedang_dibaca)
+        val buku = semuaBuku
+            .filter { it.status == sedang && it.jumlahHalaman > 0 }
+            .maxByOrNull { it.halamanTerbaca * 100 / it.jumlahHalaman }
+
+        if (buku == null) {
+            binding.cardLanjut.visibility = View.GONE
+            return
+        }
+
+        val persen = buku.halamanTerbaca * 100 / buku.jumlahHalaman
+        binding.cardLanjut.visibility = View.VISIBLE
+        binding.tvLanjutJudul.text = buku.judul
+        binding.tvLanjutInfo.text = getString(
+            R.string.lanjut_format, buku.halamanTerbaca, buku.jumlahHalaman, persen
+        )
+        binding.progressLanjut.setProgressCompat(persen, true)
+        binding.cardLanjut.setOnClickListener {
+            val intent = Intent(this, BookDetailActivity::class.java)
+            intent.putExtra(BookDetailActivity.EXTRA_BOOK_ID, buku.id)
+            startActivity(intent)
+        }
     }
     private fun keLogin() {
         val intent = Intent(this, LoginActivity::class.java)
