@@ -141,4 +141,9 @@
     <string name="total_halaman_format">%1$d dari %2$d halaman terbaca</string>
     <string name="distribusi_format">%1$d buku · %2$d%%</string>
     <string name="belum_ada">Belum ada</string>
+    <string name="btn_urutkan">Urutkan</string>
+    <string name="dialog_urut_judul">Urutkan berdasarkan</string>
+    <string name="urut_judul">Judul (A-Z)</string>
+    <string name="urut_rating">Rating tertinggi</string>
+    <string name="urut_halaman">Halaman terbanyak</string>
 </resources>

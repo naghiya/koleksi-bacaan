@@ -45,6 +45,8 @@ class MainActivity : AppCompatActivity() {
     private var kataKunci: String = ""
     private var filterStatus: String? = null
 
+    private var urutan: Int = 0
+
     private val prefs by lazy { getSharedPreferences("profil", MODE_PRIVATE) }
     private fun kunciFoto() = "foto_" + (auth.currentUser?.uid ?: "")
     private fun kunciNim() = "nim_" + (auth.currentUser?.uid ?: "")
@@ -89,6 +91,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnUbahNama.setOnClickListener { tampilkanDialogUbahNama() }
         binding.btnUbahData.setOnClickListener { tampilkanDialogUbahData() }
+        binding.btnUrut.setOnClickListener { tampilkanDialogUrut() }
 
         binding.fabTambah.setOnClickListener {
             startActivity(Intent(this, BookFormActivity::class.java))
@@ -284,7 +287,12 @@ class MainActivity : AppCompatActivity() {
                     buku.penulis.contains(kataKunci, ignoreCase = true)
             cocokStatus && cocokKata
         }
-        adapter.submitList(hasil)
+        val terurut = when (urutan) {
+            1 -> hasil.sortedByDescending { it.rating }
+            2 -> hasil.sortedByDescending { it.jumlahHalaman }
+            else -> hasil.sortedBy { it.judul.lowercase() }
+        }
+        adapter.submitList(terurut)
 
         if (hasil.isEmpty()) {
             val pesan = if (semuaBuku.isEmpty()) R.string.daftar_kosong else R.string.tidak_ditemukan
@@ -377,6 +385,22 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    private fun tampilkanDialogUrut() {
+        val pilihan = arrayOf(
+            getString(R.string.urut_judul),
+            getString(R.string.urut_rating),
+            getString(R.string.urut_halaman)
+        )
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dialog_urut_judul)
+            .setSingleChoiceItems(pilihan, urutan) { dialog, which ->
+                urutan = which
+                terapkanFilter()
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.btn_batal, null)
+            .show()
+    }
     private fun keLogin() {
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

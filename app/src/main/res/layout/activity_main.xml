@@ -103,6 +103,16 @@
                     app:iconifiedByDefault="false"
                     app:queryHint="@string/hint_cari" />
 
+                <Button
+                    android:id="@+id/btnUrut"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="8dp"
+                    android:text="@string/btn_urutkan"
+                    android:textColor="@color/kb_primary" />
+
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
