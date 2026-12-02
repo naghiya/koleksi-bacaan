@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.util.Base64
+import android.animation.ValueAnimator
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
@@ -216,6 +217,13 @@ class MainActivity : AppCompatActivity() {
             }
     }
 
+    private fun animasiAngka(tv: android.widget.TextView, target: Int) {
+        ValueAnimator.ofInt(0, target).apply {
+            duration = 800
+            addUpdateListener { tv.text = it.animatedValue.toString() }
+            start()
+        }
+    }
     private fun perbaruiStatistik() {
         val ingin = getString(R.string.status_ingin_dibaca)
         val sedang = getString(R.string.status_sedang_dibaca)
@@ -227,10 +235,10 @@ class MainActivity : AppCompatActivity() {
         val nSelesai = semuaBuku.count { it.status == selesai }
 
         // Empat kartu angka
-        binding.tvStatTotal.text = total.toString()
-        binding.tvStatIngin.text = nIngin.toString()
-        binding.tvStatSedang.text = nSedang.toString()
-        binding.tvStatSelesai.text = nSelesai.toString()
+        animasiAngka(binding.tvStatTotal, total)
+        animasiAngka(binding.tvStatIngin, nIngin)
+        animasiAngka(binding.tvStatSedang, nSedang)
+        animasiAngka(binding.tvStatSelesai, nSelesai)
 
         // Progres keseluruhan (halaman terbaca dari semua halaman)
         val totalHalaman = semuaBuku.sumOf { it.jumlahHalaman }
