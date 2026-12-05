@@ -2,6 +2,17 @@
 
 Aplikasi Android untuk mencatat dan mengelola koleksi buku pribadi, lengkap dengan progres baca, rating, dan statistik. Dibuat sebagai tugas Ujian Akhir Semester (UAS) mata kuliah **Pemrograman Mobile**.
 
+## Tampilan
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/splash.jpg" width="190" alt="Splash screen"><br><sub>Splash screen</sub></td>
+    <td align="center"><img src="screenshots/login.jpg" width="190" alt="Halaman login"><br><sub>Login</sub></td>
+    <td align="center"><img src="screenshots/koleksi.jpg" width="190" alt="Halaman Koleksi"><br><sub>Koleksi</sub></td>
+    <td align="center"><img src="screenshots/statistik.jpg" width="190" alt="Halaman Statistik"><br><sub>Statistik</sub></td>
+  </tr>
+</table>
+
 ## Fitur
 
 **Akun dan data**
